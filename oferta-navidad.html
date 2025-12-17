@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>.Navidad en Independencia Lofts</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #fdf9f5;
+      font-family: 'Open Sans', sans-serif;
+      color: #333;
+      padding: 20px;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: "🎄";
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 24px;
+      opacity: 0.7;
+    }
+    body::after {
+      content: "🎁";
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      font-size: 24px;
+      opacity: 0.7;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      padding: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 8px;
+      background: linear-gradient(90deg, #C21B1B, #D4AF37, #C21B1B);
+    }
+
+    h1 {
+      font-family: 'Montserrat', sans-serif;
+      color: #C21B1B;
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    h2 {
+      font-family: 'Montserrat', sans-serif;
+      color: #333;
+      margin: 20px 0 12px;
+      font-size: 20px;
+    }
+
+    .highlight {
+      background: #fff8e1;
+      padding: 16px;
+      border-radius: 12px;
+      margin: 20px 0;
+      text-align: center;
+      border-left: 4px solid #D4AF37;
+    }
+
+    .price {
+      font-size: 32px;
+      font-weight: bold;
+      color: #C21B1B;
+      margin: 10px 0;
+    }
+
+    .savings {
+      font-size: 20px;
+      font-weight: bold;
+      color: #2e7d32;
+    }
+
+    .plans {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin: 20px 0;
+    }
+
+    .plan {
+      background: #f9f9f9;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      padding: 16px;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .plan h3 {
+      color: #C21B1B;
+      margin-bottom: 8px;
+    }
+
+    .whatsapp-btn {
+      display: block;
+      width: 100%;
+      background: #25D366;
+      color: white;
+      text-align: center;
+      padding: 14px;
+      font-size: 18px;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 12px;
+      margin: 25px 0;
+      font-family: 'Montserrat', sans-serif;
+      transition: background 0.3s;
+    }
+
+    .whatsapp-btn:hover {
+      background: #128C7E;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 14px;
+      color: #777;
+      margin-top: 20px;
+    }
+
+    /* Contador regresivo */
+    .countdown {
+      text-align: center;
+      font-weight: bold;
+      color: #C21B1B;
+      margin: 15px 0;
+      font-size: 18px;
+    }
+
+    #countdown-timer {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .countdown-box {
+      background: #f0f0f0;
+      padding: 10px;
+      border-radius: 8px;
+      min-width: 70px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .countdown-label {
+      font-size: 12px;
+      color: #666;
+      display: block;
+    }
+
+    /* Formulario */
+    form {
+      margin: 25px 0;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: #444;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 16px;
+    }
+
+    textarea {
+      height: 100px;
+      resize: vertical;
+    }
+
+    button {
+      background: #C21B1B;
+      color: white;
+      border: none;
+      padding: 14px 20px;
+      font-size: 18px;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+      font-family: 'Montserrat', sans-serif;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #a01616;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+      .price {
+        font-size: 26px;
+      }
+      .countdown-box {
+        min-width: 60px;
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎄 ¡Oferta Navideña Exclusiva!</h1>
+    <p style="text-align: center; color: #555;">
+      <strong>Independencia Lofts – Departamento #212</strong><br>
+      45 m² | Diseño moderno | Solo 1 unidad disponible
+    </p>
+
+    <div class="highlight">
+      <div>¡Precio Navideño por tiempo limitado!</div>
+      <div class="price">$1,500,000</div>
+    </div>
+
+    <h2>💰 Comparativo de precios</h2>
+    <p><strong>Precio de lista:</strong> $1,818,980</p>
+    <p><strong>Precio de contado habitual:</strong> $1,705,650</p>
+    <p><strong>Promoción Navidad 2025:</strong> <span style="color:#C21B1B; font-weight:bold">$1,500,000</span></p>
+
+    <h2>🎁 Tus ahorros reales</h2>
+    <p>• Ahorro al contado (vs. lista): <strong>$113,330</strong></p>
+    <p>• Ahorro adicional con promoción: <strong>$205,650</strong></p>
+    <p class="savings">✅ ¡Ahorro total: $318,980!</p>
+
+    <div class="countdown">
+      ⏳ ¡Oferta válida solo hasta el <strong>25 de diciembre de 2025</strong>!
+    </div>
+    <div id="countdown-timer">
+      <div class="countdown-box"><span id="days">00</span><span class="countdown-label">Días</span></div>
+      <div class="countdown-box"><span id="hours">00</span><span class="countdown-label">Horas</span></div>
+      <div class="countdown-box"><span id="minutes">00</span><span class="countdown-label">Min</span></div>
+      <div class="countdown-box"><span id="seconds">00</span><span class="countdown-label">Seg</span></div>
+    </div>
+
+    <h2>💳 Opciones de pago</h2>
+    <div class="plans">
+      <div class="plan">
+        <h3>Plan A</h3>
+        <p>• Enganche: <strong>$450,000</strong></p>
+        <p>• Saldo: <strong>$1,050,000</strong></p>
+        <p>• A <strong>24 meses sin intereses</strong></p>
+        <p style="color:#C21B1B; font-weight:bold;">→ $43,750 mensuales</p>
+      </div>
+      <div class="plan">
+        <h3>Plan B</h3>
+        <p>Pago único: <strong>$1,500,000</strong></p>
+        <p>¡El mejor precio del año!</p>
+      </div>
+    </div>
+
+    <h2>📩 Envíanos tu consulta</h2>
+    <!-- Formulario conectado a Formspree -->
+    <form id="contactForm" action="https://formspree.io/f/mqarrrby" method="POST">
+      <div class="form-group">
+        <label for="name">Nombre completo</label>
+        <input type="text" id="name" name="nombre" required placeholder="Ej. Ana López">
+      </div>
+      <div class="form-group">
+        <label for="phone">Teléfono</label>
+        <input type="tel" id="phone" name="telefono" required placeholder="Ej. 614 123 4567">
+      </div>
+      <div class="form-group">
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="email" placeholder="tu@email.com">
+      </div>
+      <div class="form-group">
+        <label for="message">Mensaje</label>
+        <textarea id="message" name="mensaje" placeholder="Ej. Me interesa agendar una visita..."></textarea>
+      </div>
+      <button type="submit">Enviar consulta</button>
+    </form>
+
+    <a href="https://wa.me/5216144069164?text=Hola%2C%20me%20interesa%20el%20departamento%20%23212%20en%20Independencia%20Lofts" 
+       class="whatsapp-btn" target="_blank">
+      📞 Contactar por WhatsApp
+    </a>
+
+    <div class="footer">
+      Independencia Lofts | Promoción válida del 15 al 25 de diciembre de 2025
+    </div>
+  </div>
+
+  <script>
+    // ==== CONTADOR REGRESIVO ====
+    function updateCountdown() {
+      const now = new Date();
+      const targetDate = new Date('December 25, 2025 23:59:59');
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('countdown-timer').innerHTML = '<div style="color:#C21B1B;font-weight:bold;">¡La promoción ha terminado!</div>';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
+
