@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Análisis de Inversión Inmobiliaria: Chihuahua 2024</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Chart Container Styling Rules - STRICT ADHERENCE */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Constrain width for readability */
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px; /* Base height for mobile */
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px; /* Taller on tablet/desktop */
+            }
+        }
+
+        /* Material Design Utilities */
+        .card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+    <!-- Chosen Palette: "Energetic & Professional" -->
+    <!-- Primary: Indigo-600 (Trust/Corporate), Secondary: Emerald-500 (Growth/Money), Accent: Amber-500 (Opportunity/Warning) -->
+    <!-- Backgrounds: Slate-50 to White. Text: Slate-800. -->
+
+    <!-- Application Structure Plan:
+        1. Hero Section: Title, Date, Context.
+        2. Executive Summary: High-level profile selector/overview.
+        3. Financial Dashboard: Comparative charts for Price, Price/m2, and ROI.
+        4. Detailed Option Cards: Specifics for London, Zahara, Independencia.
+        5. Strategy Deep Dive: Visualizing the "Double Asset" strategy (The Analyst Recommendation).
+        6. Conclusion & CTA.
+    -->
+
+    <!-- Visualization & Content Choices:
+        1. Bar Chart (Vertical): Compare Total Investment Price. Goal: Compare.
+        2. Bar Chart (Horizontal): Compare Price per m². Goal: Efficiency Ranking.
+        3. Doughnut Chart: ROI Comparison. Goal: Inform/Compare.
+        4. Line Chart: Cash Flow Projection (Zahara vs Independencia). Goal: Change over time.
+        5. HTML/CSS Layouts: For specific property details and text narratives.
+    -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- Hero Section -->
+    <header class="bg-indigo-900 text-white shadow-lg relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20 relative z-10">
+            <div class="text-center">
+                <span class="bg-emerald-500 text-white text-xs font-bold uppercase tracking-wide px-3 py-1 rounded-full mb-4 inline-block">Reporte Diciembre 2024</span>
+                <h1 class="text-3xl md:text-5xl font-extrabold mb-4 tracking-tight">Análisis de Inversión Inmobiliaria</h1>
+                <p class="text-xl text-indigo-200 max-w-2xl mx-auto">Chihuahua Capital, México</p>
+                <p class="mt-4 text-slate-300 max-w-3xl mx-auto text-lg">
+                    Evaluación financiera detallada de tres oportunidades residenciales: Entrega Inmediata, Preventa a Largo Plazo y Modelo de Alto Rendimiento.
+                </p>
+            </div>
+        </div>
+        <!-- Decorative bg element -->
+        <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-indigo-900 via-indigo-800 to-slate-900 opacity-90"></div>
+    </header>
+
+    <!-- Navigation (Sticky) -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur shadow border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-center space-x-4 py-3 text-sm md:text-base font-medium overflow-x-auto">
+                <a href="#panorama" class="text-slate-600 hover:text-indigo-600 whitespace-nowrap">Panorama General</a>
+                <a href="#comparativa" class="text-slate-600 hover:text-indigo-600 whitespace-nowrap">Comparativa Financiera</a>
+                <a href="#estrategia" class="text-slate-600 hover:text-emerald-600 whitespace-nowrap">Estrategia Recomendada</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-16">
+
+        <!-- Section 1: Introduction / Profiles -->
+        <section id="panorama">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-slate-900">Panorama de Inversión</h2>
+                <p class="mt-4 text-lg text-slate-600">
+                    Hemos identificado tres perfiles de inversión distintos basados en la tolerancia al riesgo, necesidad de liquidez y objetivos patrimoniales.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Profile 1 -->
+                <div class="card bg-white rounded-xl shadow-md p-6 border-t-4 border-indigo-500">
+                    <div class="text-4xl mb-4">🛡️</div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Perfil Conservador</h3>
+                    <p class="text-slate-600 text-sm mb-4">Busca seguridad total y flujo inmediato. No desea riesgos de construcción.</p>
+                    <div class="bg-indigo-50 text-indigo-800 px-3 py-2 rounded-lg text-center font-bold text-sm">
+                        Opción 1: London Cantera
+                    </div>
+                </div>
+
+                <!-- Profile 2 -->
+                <div class="card bg-white rounded-xl shadow-md p-6 border-t-4 border-purple-500">
+                    <div class="text-4xl mb-4">💎</div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Perfil Patrimonial</h3>
+                    <p class="text-slate-600 text-sm mb-4">Busca activos "Trofeo" de lujo. Prefiere financiamiento largo sin intereses sobre ROI inmediato.</p>
+                    <div class="bg-purple-50 text-purple-800 px-3 py-2 rounded-lg text-center font-bold text-sm">
+                        Opción 2: Torre Zahara
+                    </div>
+                </div>
+
+                <!-- Profile 3 -->
+                <div class="card bg-white rounded-xl shadow-md p-6 border-t-4 border-emerald-500">
+                    <div class="text-4xl mb-4">🚀</div>
+                    <h3 class="text-xl font-bold text-slate-800 mb-2">Perfil Alto Rendimiento</h3>
+                    <p class="text-slate-600 text-sm mb-4">Inversionista inteligente que maximiza ROI y busca estrategias fiscales y de apalancamiento.</p>
+                    <div class="bg-emerald-50 text-emerald-800 px-3 py-2 rounded-lg text-center font-bold text-sm">
+                        Opción 3: Independencia Loft
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Comparative Dashboard -->
+        <section id="comparativa" class="bg-white rounded-2xl shadow-xl p-8 border border-slate-100">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold text-slate-900">Comparativa Financiera</h2>
+                <p class="mt-2 text-slate-600">
+                    Análisis cuantitativo de las tres opciones. Observe cómo la <strong>Opción 3</strong> ofrece el costo de entrada más eficiente, mientras que la <strong>Opción 2</strong> representa el ticket más alto.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Chart 1: Total Price -->
+                <div>
+                    <h3 class="text-lg font-bold text-slate-700 mb-4 flex items-center">
+                        <span class="mr-2">💰</span> Precio Total de Inversión (MXN)
+                    </h3>
+                    <div class="chart-container">
+                        <canvas id="priceChart"></canvas>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-4 bg-slate-50 p-3 rounded">
+                        <strong>Nota:</strong> London incluye descuento navideño. Zahara tiene el precio más alto por ser preventa a largo plazo. Independencia tiene el ticket más bajo por unidad.
+                    </p>
+                </div>
+
+                <!-- Chart 2: Price per m2 -->
+                <div>
+                    <h3 class="text-lg font-bold text-slate-700 mb-4 flex items-center">
+                        <span class="mr-2">📏</span> Eficiencia: Precio por m² (MXN)
+                    </h3>
+                    <div class="chart-container">
+                        <canvas id="sqmChart"></canvas>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-4 bg-slate-50 p-3 rounded">
+                        <strong>Análisis:</strong> Independencia Loft ($40,419/m²) es la opción más competitiva del mercado, ofreciendo mayor margen de plusvalía inmediata.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ROI Section -->
+            <div class="mt-12 pt-8 border-t border-slate-200">
+                <h3 class="text-lg font-bold text-slate-700 mb-6 text-center">Retorno de Inversión (ROI) Estimado Anual</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    
+                    <div class="p-4 bg-indigo-50 rounded-lg">
+                        <div class="text-3xl font-extrabold text-indigo-600">5.9%</div>
+                        <div class="font-bold text-slate-700">London Cantera</div>
+                        <div class="text-xs text-slate-500 mt-1">Renta Fija Tradicional</div>
+                    </div>
+
+                    <div class="p-4 bg-purple-50 rounded-lg">
+                        <div class="text-3xl font-extrabold text-purple-600">8.5%</div>
+                        <div class="font-bold text-slate-700">Torre Zahara</div>
+                        <div class="text-xs text-slate-500 mt-1">Proyectado (Año 4)</div>
+                    </div>
+
+                    <div class="p-4 bg-emerald-100 rounded-lg border border-emerald-200 shadow-sm relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-emerald-500 text-white text-[10px] px-2 py-0.5 font-bold uppercase">Ganador</div>
+                        <div class="text-3xl font-extrabold text-emerald-700">>12%</div>
+                        <div class="font-bold text-slate-700">Independencia</div>
+                        <div class="text-xs text-slate-600 mt-1">Modelo Airbnb + Apalancamiento</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Detailed Breakdown -->
+        <section class="space-y-8">
+            <h2 class="text-3xl font-bold text-slate-900">Detalle de Propiedades</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Option 1 Card -->
+                <article class="bg-white rounded-xl shadow border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="bg-indigo-600 p-4 text-white">
+                        <h3 class="font-bold text-lg">1. London Cantera</h3>
+                        <span class="text-xs bg-indigo-800 px-2 py-1 rounded">Entrega Inmediata</span>
+                    </div>
+                    <div class="p-6 flex-grow space-y-4">
+                        <div class="flex justify-between items-baseline">
+                            <span class="text-2xl font-bold text-slate-800">$3.05 MDP</span>
+                            <span class="text-xs text-emerald-600 font-bold">-$350k Desc.</span>
+                        </div>
+                        <ul class="text-sm space-y-2 text-slate-600">
+                            <li>📍 Cantera (Alta Plusvalía)</li>
+                            <li>📐 66.72 m² (1 Recámara)</li>
+                            <li>💵 Renta: $15,000/mes</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Option 2 Card -->
+                <article class="bg-white rounded-xl shadow border border-slate-200 overflow-hidden flex flex-col">
+                    <div class="bg-purple-600 p-4 text-white">
+                        <h3 class="font-bold text-lg">2. Torre Zahara</h3>
+                        <span class="text-xs bg-purple-800 px-2 py-1 rounded">Entrega 42 Meses</span>
+                    </div>
+                    <div class="p-6 flex-grow space-y-4">
+                        <div class="flex justify-between items-baseline">
+                            <span class="text-2xl font-bold text-slate-800">$4.65 MDP</span>
+                        </div>
+                        <ul class="text-sm space-y-2 text-slate-600">
+                            <li>📍 Zona Exclusiva</li>
+                            <li>📐 78.29 m² + 20 Amenidades</li>
+                            <li>💳 84 Meses sin intereses</li>
+                            <li>⚠️ Pago mensual: $49,826</li>
+                        </ul>
+                    </div>
+                </article>
+
+                <!-- Option 3 Card -->
+                <article class="bg-white rounded-xl shadow border-2 border-emerald-400 overflow-hidden flex flex-col transform md:-translate-y-2 relative">
+                    <div class="absolute top-0 center w-full bg-emerald-400 text-white text-center text-xs font-bold uppercase py-1">Mejor Valor</div>
+                    <div class="bg-emerald-600 p-4 text-white mt-4">
+                        <h3 class="font-bold text-lg">3. Independencia Loft</h3>
+                        <span class="text-xs bg-emerald-800 px-2 py-1 rounded">Entrega 12 Meses</span>
+                    </div>
+                    <div class="p-6 flex-grow space-y-4">
+                        <div class="flex justify-between items-baseline">
+                            <span class="text-2xl font-bold text-slate-800">$1.81 MDP</span>
+                            <span class="text-xs text-slate-500">por unidad</span>
+                        </div>
+                        <ul class="text-sm space-y-2 text-slate-600">
+                            <li>📍 Centro Histórico</li>
+                            <li>📐 45 m² (Loft)</li>
+                            <li>📉 Precio m² más bajo ($40k)</li>
+                            <li>🔥 Renta Airbnb desde Mes 13</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Section 4: The Strategy (Analyst Recommendation) -->
+        <section id="estrategia" class="bg-slate-900 text-white rounded-2xl shadow-2xl p-8 md:p-12 overflow-hidden relative">
+            <div class="relative z-10">
+                <div class="inline-block bg-emerald-500 text-white font-bold px-3 py-1 rounded text-sm mb-4">RECOMENDACIÓN DEL ANALISTA</div>
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">La Estrategia del "Doble Activo"</h2>
+                <p class="text-indigo-200 text-lg mb-8 max-w-3xl">
+                    Si comparamos el capital necesario para la <strong>Opción 2 (Zahara)</strong> contra la <strong>Opción 3 (Independencia)</strong>, surge una oportunidad matemática innegable: <span class="text-white font-bold">Comprar 2 departamentos en Independencia</span> es más rentable que 1 en Zahara.
+                </p>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    
+                    <!-- Text Analysis -->
+                    <div class="space-y-6">
+                        <div class="bg-slate-800 p-6 rounded-lg border-l-4 border-purple-500 opacity-75">
+                            <h4 class="font-bold text-purple-400 mb-2">Escenario A: 1 Depto en Torre Zahara</h4>
+                            <ul class="text-sm space-y-2 text-slate-300">
+                                <li>• Mes 20: Sigues pagando $49,826/mes.</li>
+                                <li>• Salida de efectivo total: ~$1.46 MDP.</li>
+                                <li>• <strong>Ingreso Mensual: $0 (En construcción).</strong></li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-slate-800 p-6 rounded-lg border-l-4 border-emerald-500 shadow-lg ring-1 ring-emerald-500/50">
+                            <h4 class="font-bold text-emerald-400 mb-2">Escenario B: 2 Deptos en Independencia</h4>
+                            <ul class="text-sm space-y-2 text-slate-300">
+                                <li>• Mes 20: Los departamentos ya se entregaron.</li>
+                                <li>• Inversión ejecutada: ~$1.63 MDP (similar a Zahara).</li>
+                                <li>• <strong>Ingreso Mensual: +$21,000 MXN (Libres).</strong></li>
+                                <li class="text-emerald-300 italic text-xs mt-2">*Las rentas de Airbnb pagan ambas hipotecas y sobra dinero.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Visual Comparison Chart -->
+                    <div class="bg-white rounded-xl p-4 text-slate-900">
+                        <h4 class="font-bold text-center mb-4 text-sm">Flujo de Efectivo Mensual Estimado (Mes 20)</h4>
+                        <div class="chart-container" style="height: 250px;">
+                            <canvas id="cashflowChart"></canvas>
+                        </div>
+                        <p class="text-center text-xs text-slate-500 mt-2">
+                            Mientras Zahara exige pagos, Independencia genera ingresos.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Decorative Blob -->
+            <div class="absolute top-0 right-0 -mt-20 -mr-20 w-96 h-96 bg-indigo-600 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
+        </section>
+
+        <!-- Conclusion / Call to Action -->
+        <section class="text-center py-10 bg-indigo-50 rounded-2xl border border-indigo-100">
+            <h2 class="text-2xl font-bold text-slate-900 mb-4">¿Listo para tomar una decisión?</h2>
+            <p class="text-slate-600 mb-8 max-w-2xl mx-auto">
+                Ya sea que busque la seguridad de <strong>London Cantera</strong> o maximizar su patrimonio con la estrategia doble de <strong>Independencia Loft</strong>, agendemos una visita para ver los números en persona.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button class="bg-indigo-600 text-white font-bold py-3 px-8 rounded-lg shadow hover:bg-indigo-700 transition transform hover:-translate-y-1">
+                    Agendar Visita
+                </button>
+                <button class="bg-white text-indigo-600 font-bold py-3 px-8 rounded-lg border border-indigo-200 shadow-sm hover:bg-slate-50 transition">
+                    Descargar Análisis (PDF)
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center text-sm">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>&copy; 2024 Consultoría Financiera Inmobiliaria. Datos basados en reporte de mercado Chihuahua.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- UTILITY FUNCTIONS ---
+        
+        // 1. Label Wrapping Helper (Strict 16 char limit logic)
+        function wrapLabel(str, maxLen = 16) {
+            if (str.length <= maxLen) return str;
+            const words = str.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + " " + words[i]).length <= maxLen) {
+                    currentLine += " " + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // 2. Common Tooltip Configuration (Required for Multiline Labels)
+        const commonTooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                },
+                label: function(context) {
+                    let label = context.dataset.label || '';
+                    if (label) {
+                        label += ': ';
+                    }
+                    if (context.parsed.y !== null) {
+                        label += new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' }).format(context.parsed.y);
+                    }
+                    return label;
+                }
+            }
+        };
+
+        // --- DATA ---
+        const labelsRaw = ["London Cantera (Opción 1)", "Torre Zahara (Opción 2)", "Independencia (Opción 3)"];
+        const labelsWrapped = labelsRaw.map(l => wrapLabel(l));
+        
+        const priceData = [3050000, 4650426, 1818890]; // Independencia is per unit here for comparison
+        const priceM2Data = [45713, 59400, 40419];
+        
+        const colors = {
+            london: 'rgba(79, 70, 229, 0.8)', // Indigo
+            zahara: 'rgba(147, 51, 234, 0.8)', // Purple
+            indep: 'rgba(16, 185, 129, 0.8)'   // Emerald
+        };
+        const borders = {
+            london: 'rgba(79, 70, 229, 1)',
+            zahara: 'rgba(147, 51, 234, 1)',
+            indep: 'rgba(16, 185, 129, 1)'
+        };
+
+        // --- CHARTS INITIALIZATION ---
+
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Chart 1: Total Price Comparison
+            const ctxPrice = document.getElementById('priceChart').getContext('2d');
+            new Chart(ctxPrice, {
+                type: 'bar',
+                data: {
+                    labels: labelsWrapped,
+                    datasets: [{
+                        label: 'Precio Total',
+                        data: priceData,
+                        backgroundColor: [colors.london, colors.zahara, colors.indep],
+                        borderColor: [borders.london, borders.zahara, borders.indep],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        tooltip: commonTooltipConfig,
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + value / 1000000 + 'M';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Chart 2: Price per m2 (Horizontal Bar)
+            const ctxSqm = document.getElementById('sqmChart').getContext('2d');
+            new Chart(ctxSqm, {
+                type: 'bar',
+                data: {
+                    labels: labelsWrapped,
+                    datasets: [{
+                        label: 'Precio por m²',
+                        data: priceM2Data,
+                        backgroundColor: [colors.london, colors.zahara, colors.indep],
+                        borderColor: [borders.london, borders.zahara, borders.indep],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    indexAxis: 'y', // Horizontal bar
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        tooltip: commonTooltipConfig,
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + value.toLocaleString();
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Chart 3: Cashflow Strategy Comparison (Zahara vs 2x Independencia)
+            // Visualizing the Monthly Cash Flow at Month 20
+            const ctxCashflow = document.getElementById('cashflowChart').getContext('2d');
+            const strategyLabels = ["1 Depto Zahara", "2 Deptos Independencia"].map(l => wrapLabel(l));
+            
+            new Chart(ctxCashflow, {
+                type: 'bar',
+                data: {
+                    labels: strategyLabels,
+                    datasets: [{
+                        label: 'Flujo Mensual Neto',
+                        data: [-49826, 21000], // Zahara pays out, Indep earns in
+                        backgroundColor: [
+                            'rgba(239, 68, 68, 0.7)', // Red for negative flow
+                            'rgba(16, 185, 129, 0.8)' // Emerald for positive flow
+                        ],
+                        borderColor: [
+                            'rgba(239, 68, 68, 1)',
+                            'rgba(16, 185, 129, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        tooltip: commonTooltipConfig,
+                        legend: { display: false },
+                        annotation: { // Just in case, but using standard plugins mostly
+                        }
+                    },
+                    scales: {
+                        y: {
+                            grid: {
+                                color: (context) => context.tick.value === 0 ? '#333' : '#e5e5e5', // Highlight zero line
+                                lineWidth: (context) => context.tick.value === 0 ? 2 : 1
+                            },
+                            ticks: {
+                                callback: function(value) {
+                                    return (value > 0 ? '+' : '') + '$' + value.toLocaleString();
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
